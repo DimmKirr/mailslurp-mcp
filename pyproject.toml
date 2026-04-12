@@ -1,0 +1,31 @@
+[project]
+name = "mailslurp-mcp"
+version = "0.1.0"
+description = "MCP server for MailSlurp email API"
+requires-python = ">=3.10"
+
+dependencies = [
+    "fastmcp>=2.3.3",
+    "mailslurp-client>=17.3.0",
+]
+
+[project.scripts]
+mailslurp-mcp = "mailslurp_mcp.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-asyncio>=1.0.0",
+    "black>=22.1.0",
+    "ruff>=0.0.138",
+]
+
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mailslurp_mcp*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
