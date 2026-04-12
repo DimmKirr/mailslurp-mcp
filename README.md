@@ -59,7 +59,7 @@ See [`nix/mailslurp-mcp.nix`](nix/mailslurp-mcp.nix) for a home-manager module u
 | `create_inbox` | Create a new email inbox with optional name, description, and tags |
 | `find_inbox` | Find an existing inbox by email address |
 | `get_or_create_inbox` | Find an inbox by name, or create one if it doesn't exist |
-| `read_email` | Wait for and read the latest unread email in an inbox |
+| `read_email` | Wait for and read the latest unread email in an inbox (param: `timeout_ms`, default 30000) |
 | `list_emails` | List emails in an inbox with pagination |
 | `clear_inbox` | Delete all emails in an inbox |
 
@@ -67,9 +67,10 @@ See [`nix/mailslurp-mcp.nix`](nix/mailslurp-mcp.nix) for a home-manager module u
 
 ```bash
 uv sync --dev
-uv run python -m pytest tests/ -v   # 11 unit tests
+uv run --dev pytest tests/ -v        # 11 unit tests
 python scripts/smoke_test.py         # real API smoke test (needs MAILSLURP_API_KEY)
-ruff check . && black .
+uv run --dev ruff check .
+uv run --dev black .
 ```
 
 ## License
